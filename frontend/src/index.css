@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #020608;
+  --bg-panel: #070d12;
+  --bg-card: #0a1520;
+  --bg-elevated: #0f1f2e;
+  --border: #1a3048;
+  --border-bright: #2a4a6a;
+
+  --cyan: #00d4ff;
+  --cyan-dim: #007a99;
+  --cyan-glow: rgba(0, 212, 255, 0.15);
+  --green: #00ff88;
+  --green-dim: #00994d;
+  --green-glow: rgba(0, 255, 136, 0.12);
+  --amber: #ffb800;
+  --amber-dim: #996e00;
+  --red: #ff3b4e;
+  --red-dim: #991f2a;
+  --red-glow: rgba(255, 59, 78, 0.15);
+  --violet: #a855f7;
+
+  --text-primary: #e8f4ff;
+  --text-secondary: #7aa8c8;
+  --text-muted: #3d6480;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow: hidden;
+}
+
+/* Scrollable panels */
+.panel-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-bright) transparent;
+}
+
+.panel-scroll::-webkit-scrollbar { width: 4px; }
+.panel-scroll::-webkit-scrollbar-track { background: transparent; }
+.panel-scroll::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+
+/* Glass panel */
+.glass {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Glow effects */
+.glow-cyan { box-shadow: 0 0 20px var(--cyan-glow), inset 0 0 20px var(--cyan-glow); }
+.glow-green { box-shadow: 0 0 20px var(--green-glow); }
+.glow-red { box-shadow: 0 0 20px var(--red-glow); }
+
+/* Scan line overlay */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Pulse animations */
+@keyframes pulse-cyan {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 59, 78, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 59, 78, 0); }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.7; }
+  94% { opacity: 1; }
+}
+
+.animate-pulse-cyan { animation: pulse-cyan 2s ease-in-out infinite; }
+.animate-pulse-red { animation: pulse-red 1.5s ease-in-out infinite; }
+.animate-flicker { animation: flicker 5s ease-in-out infinite; }
+
+/* Status indicator dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Recharts overrides */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--border) !important;
+}
+.recharts-text { fill: var(--text-muted) !important; font-family: 'JetBrains Mono', monospace !important; font-size: 10px !important; }
